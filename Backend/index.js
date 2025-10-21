@@ -1,23 +1,24 @@
 const express = require("express");
+const path = require("path");
 
 const app= express();
 
+app.use(express.static(path.join(__dirname, "public")));
 
 const Home= (req,res) =>{
-    res.send("This is the Homepage");
+    res.sendFile(path.join(__dirname,"views","index.html"));
 };
 
 const About =  (req,res) =>{
-    res.send("This is the about page");
+    res.sendFile(path.join(__dirname,"views","about.html"));
 };
 const Products =  (req,res) =>{
-    res.send("This is the about page");
-};
+    res.sendFile(path.join(__dirname,"views","product.html"));
 const Contact =  (req,res) =>{
-    res.send("This is the about page");
+    res.sendFile(path.join(__dirname,"views","contact.html"));
 };
 const Services =  (req,res) =>{
-    res.send("This is the about page");
+    res.sendFile(path.join(__dirname,"views","services.html"));
 };
 
 app.get("/",Home);
